@@ -66,7 +66,7 @@ def finalize(group: Group, token_input: bytes, r: int, evaluated_element) -> byt
     return hashlib.sha512(
         i2osp(len(token_input), 2) + token_input
         + i2osp(len(nb), 2) + nb
-        + i2osp(len(b"Finalize"), 2) + b"Finalize"
+        + b"Finalize"
     ).digest()
 
 
@@ -88,7 +88,7 @@ def verify_finalize(group: Group, k: int, token_input: bytes, token: bytes) -> b
     expected = hashlib.sha512(
         i2osp(len(token_input), 2) + token_input
         + i2osp(len(nb), 2) + nb
-        + i2osp(len(b"Finalize"), 2) + b"Finalize"
+        + b"Finalize"
     ).digest()
     return expected == token
 

@@ -76,7 +76,7 @@ def compute_composites(group: Group, context: bytes, pk, blinded: List,
             + i2osp(i, 2)
             + i2osp(len(cb), 2) + cb
             + i2osp(len(db), 2) + db
-            + i2osp(len(b"Composite"), 2) + b"Composite"
+            + b"Composite"
         )
         di = group.hash_to_scalar(composite_input, h2s_dst)
         weights.append(di)
@@ -100,7 +100,7 @@ def weight(group: Group, context: bytes, seed: bytes, i: int, C, D) -> int:
         + i2osp(i, 2)
         + i2osp(len(cb), 2) + cb
         + i2osp(len(db), 2) + db
-        + i2osp(len(b"Composite"), 2) + b"Composite"
+        + b"Composite"
     )
     return group.hash_to_scalar(composite_input, b"HashToScalar-" + context)
 
@@ -126,9 +126,16 @@ def prove(group: Group, context: bytes, k: int, pk, blinded: List, evaluated: Li
 
 def verify(group: Group, context: bytes, pk, blinded: List, evaluated: List,
            proof: Proof, mode: WeightMode = WeightMode.PER_ELEMENT) -> bool:
-    M, Z, _ = compute_composites(group, context, pk, blinded, evaluated, mode)
-    # t2 = s*G + c*pk ; t3 = s*M + c*Z   (reconstruct the commitments)
-    t2 = group.add(group.scalar_base_mul(proof.s), group.scalar_mul(proof.c, pk))
-    t3 = group.add(group.scalar_mul(proof.s, M), group.scalar_mul(proof.c, Z))
-    c_prime = _challenge(group, context, pk, M, Z, t2, t3)
+    try:
+        M, Z, _ = compute_composites(group, context, pk, blinded, evaluated, mode)
+        # t2 = s*G + c*pk ; t3 = s*M + c*Z   (reconstruct the commitments)
+        t2 = group.add(group.scalar_base_mul(proof.s), group.scalar_mul(proof.c, pk))
+        t3 = group.add(group.scalar_mul(proof.s, M), group.scalar_mul(proof.c, Z))
+        c_prime = _challenge(group, context, pk, M, Z, t2, t3)
+    except ValueError:
+        # On ristretto255 libsodium rejects a scalar multiplication whose result
+        # is the identity, so a degenerate proof (s == 0, or M == identity, or a
+        # batch whose composite collapses) raises instead of merely being wrong.
+        # A proof we cannot evaluate is a proof we do not accept.
+        return False
     return c_prime == proof.c

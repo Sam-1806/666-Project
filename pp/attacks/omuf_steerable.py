@@ -18,6 +18,7 @@ not vacuous and that it is HashToGroup, not the group, that saves the scheme.
 from __future__ import annotations
 
 import hashlib
+import random
 from dataclasses import dataclass
 
 from ..groups import Group
@@ -28,7 +29,7 @@ def _token(g: Group, t_bytes: bytes, N) -> bytes:
     nb = g.serialize(N)
     return hashlib.sha512(
         i2osp(len(t_bytes), 2) + t_bytes + i2osp(len(nb), 2) + nb
-        + i2osp(len(b"Finalize"), 2) + b"Finalize"
+        + b"Finalize"
     ).digest()
 
 
@@ -44,8 +45,10 @@ class Result:
 def run(group: Group, n_targets: int = 50, steerable: bool = True, seed: int = 0) -> Result:
     g = group
     q = g.order
-    G = g.generator()
-    k = (hash(("k", seed)) % (q - 1)) + 1
+    # random.Random(seed) is reproducible across processes. Python's builtin
+    # hash() is salted per process (PYTHONHASHSEED), so hash(("k", seed)) gave a
+    # DIFFERENT key on every run and the experiment could not be reproduced.
+    k = random.Random(seed).randrange(1, q)
 
     def H(t_scalar: int):
         if steerable:

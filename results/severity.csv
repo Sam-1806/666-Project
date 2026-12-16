@@ -1,0 +1,12 @@
+direction,group,delta_mode,recognizable,proof_verifies,grind_succeeded,note
+additive,toy-schnorr-2^20,-,False,True,n/a,offset depends on the client's secret blind r
+additive,toy-schnorr-2^24,-,False,True,n/a,offset depends on the client's secret blind r
+additive,ristretto255-SHA512,-,False,True,n/a,offset depends on the client's secret blind r
+multiplicative,toy-schnorr-2^20,uniform,True,False,False,"Z-kM = sum d_i*delta_i*C_i, a group condition on client-chosen points"
+multiplicative,toy-schnorr-2^20,distinct,True,False,False,"Z-kM = sum d_i*delta_i*C_i, a group condition on client-chosen points"
+multiplicative,toy-schnorr-2^22,uniform,True,False,False,"Z-kM = sum d_i*delta_i*C_i, a group condition on client-chosen points"
+multiplicative,toy-schnorr-2^22,distinct,True,False,False,"Z-kM = sum d_i*delta_i*C_i, a group condition on client-chosen points"
+multiplicative,toy-schnorr-2^24,uniform,True,False,False,"Z-kM = sum d_i*delta_i*C_i, a group condition on client-chosen points"
+multiplicative,toy-schnorr-2^24,distinct,True,False,False,"Z-kM = sum d_i*delta_i*C_i, a group condition on client-chosen points"
+multiplicative,toy-schnorr-2^26,uniform,True,False,False,"Z-kM = sum d_i*delta_i*C_i, a group condition on client-chosen points"
+multiplicative,toy-schnorr-2^26,distinct,True,False,False,"Z-kM = sum d_i*delta_i*C_i, a group condition on client-chosen points"

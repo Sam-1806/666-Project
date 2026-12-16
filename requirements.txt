@@ -2,7 +2,17 @@
 # Install libsodium itself (not a pip package):
 #   macOS:   brew install libsodium
 #   Debian:  sudo apt-get install libsodium23
+#   Fedora:  sudo dnf install libsodium
+#   Arch:    sudo pacman -S libsodium
 #
-# Nothing else is required to run the code or the experiments.
+# pynacl's bundled libsodium is built WITHOUT ristretto255 and will not work;
+# the system library is required.
+#
+# Nothing else is required to run pp/, tests/, run_tagging.py, run_omuf.py,
+# run_batch_soundness.py or run_severity.py.
+
+# Required by experiments/run_ktree_scaling.py only, for its three plots.
+matplotlib
+
 # Optional, only if you want `pytest` instead of running the test files directly:
 pytest

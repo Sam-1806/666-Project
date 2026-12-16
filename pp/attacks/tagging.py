@@ -34,16 +34,15 @@ class Result:
     scenario: str
     n_users: int
     completed: int          # how many clients accepted and produced a token
-    linked: int             # how many redemptions correctly linked to session
+    linked: float           # expected correct links (fractional on ambiguous matches)
     link_rate: float        # linked / completed  (identification accuracy)
     note: str
 
 
 def _link_rate(g, keys_by_session, redemptions):
     """redemptions: list of (true_session, t, token). Issuer guesses session by key."""
-    linked = 0
+    linked = 0.0
     for true_session, t, token in redemptions:
-        P = g.hash_to_group(t, oprf._h2g_dst(g))
         matches = [u for u, k in keys_by_session.items()
                    if oprf.verify_finalize(g, k, t, token)]
         # if a unique key matches, that identifies the session
