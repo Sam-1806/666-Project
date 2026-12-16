@@ -1,0 +1,8 @@
+# The crypto runs on libsodium through ctypes (standard library).
+# Install libsodium itself (not a pip package):
+#   macOS:   brew install libsodium
+#   Debian:  sudo apt-get install libsodium23
+#
+# Nothing else is required to run the code or the experiments.
+# Optional, only if you want `pytest` instead of running the test files directly:
+pytest

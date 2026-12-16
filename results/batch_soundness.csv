@@ -1,0 +1,5 @@
+q_bits,sqrt_q,success,trials,median_queries,both_wrong,verifies
+20,1024,5,5,2857,5,5
+22,2048,5,5,4817,5,5
+24,4096,5,5,9206,5,5
+26,8192,5,5,18254,5,5
